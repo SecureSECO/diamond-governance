@@ -1,6 +1,6 @@
 {
   "name": "@secureseco-dao/diamond-governance-sdk",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "SDK for Diamond Governance, a ERC-2535 DAO bridge.",
   "main": "dist/sdk/index.js",
   "typings": "dist/sdk/index.d.ts",
@@ -31,11 +31,11 @@
   },
   "homepage": "https://github.com/SecureSECODAO/diamond-governance#readme",
   "dependencies": {
-    "@ethersproject/abi": "^5.7.0",
-    "@ethersproject/abstract-signer": "^5.7.0",
-    "@ethersproject/bytes": "^5.7.0",
+    "@ethersproject/abi": "^5.8.0",
+    "@ethersproject/abstract-signer": "^5.8.0",
+    "@ethersproject/bytes": "^5.8.0",
     "axios": "^1.4.0",
-    "ethers": "^5.7.0",
-    "form-data": "^4.0.0"
+    "ethers": "^5.8.0",
+    "form-data": "^4.0.4"
   }
 }
