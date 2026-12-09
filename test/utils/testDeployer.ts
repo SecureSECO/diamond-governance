@@ -20,15 +20,16 @@ import { customIpfsAdd, customIpfsGet } from "../../utils/ipfsHelper";
 const ipfs : any[] = [];
 
 export async function deployTestNetwork() {
+    customIpfsAdd(async (json) => { return (ipfs.push(JSON.parse(json)) - 1).toString(); });
+    customIpfsGet(async (hash) => { return ipfs[Number(hash)]; });
+
     const [owner] = await ethers.getSigners();
     const { ensFramework, aragonOSxFramework } = await deployAragonFrameworkWithEns();
     const diamondGovernanceFramework = await deployDiamondGovernance();
     setDeployedENS(ensFramework);
     setDeployedAragon(aragonOSxFramework);
-    setDeployedDiamondGovernance(diamondGovernanceFramework, owner);
+    await setDeployedDiamondGovernance(diamondGovernanceFramework, owner);
     setDiamondGovernanceRepo(await createDiamondGovernanceRepo("diamondgovernance", owner));
-    customIpfsAdd(async (json) => { return (ipfs.push(JSON.parse(json)) - 1).toString(); });
-    customIpfsGet(async (hash) => { return ipfs[Number(hash)]; })
 }
 
 export async function defaultDiamondCut(diamondGovernance : any) : Promise<DiamondCut[]> {
